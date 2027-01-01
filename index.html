@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SASR — Stochastic-Adaptive Synchronisation of Rational surfaces</title>
-<meta name="description" content="SASR: real-time control and diagnosis of rational-surface dynamics with 3D-field coils, from a verified FPGA resonance tracker, benchmarked on a D-T spherical-tokamak reference point.">
+<meta name="description" content="SASR: real-time control and diagnosis of rational-surface dynamics with 3D-field coils, from a verified FPGA resonance tracker, benchmarked on two audited D-T reference plants.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23faf8f5'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23271a00' stroke-width='2'/><ellipse cx='16' cy='16' rx='9' ry='3.5' fill='none' stroke='%230f3639' stroke-width='1.5'/></svg>">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SASR - Stochastic-Adaptive Synchronisation of Rational surfaces">
-<meta property="og:description" content="A verified FPGA resonance tracker for 3D-field coils, a lock-feasibility criterion, and an audited D-T spherical-tokamak reference point.">
+<meta property="og:description" content="A verified FPGA resonance tracker for 3D-field coils, a lock-feasibility criterion, and two audited D-T reference plants.">
 <style>
 /* ============================================================
    pplx-base.css — Perplexity "Computer" style, research-site build
@@ -401,7 +401,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
   <span class="nav-brand">SASR</span>
   <div class="nav-links">
     <a class="nav-link" href="#concept">Programme</a>
-    <a class="nav-link" href="#physics">S1 point</a>
+    <a class="nav-link" href="#physics">Reference plants</a>
     <a class="nav-link" href="#results">Results</a>
     <a class="nav-link" href="#papers">Papers</a>
   </div>
@@ -414,7 +414,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
     <p class="lede" style="margin-top: var(--spacing-28)">
       Real-time phase locking of 3D-field drives to the natural frequencies of rational
       surfaces, under the stochastic frequency noise of real plasmas: a verified FPGA controller, a quantified feasibility
-      criterion, and an audited D–T spherical-tokamak reference point. The programme began as
+      criterion, and two audited D–T reference plants. The programme began as
       the Stochastic-Adaptive Spheromak Reactor; it kept the name SASR and the methods that
       survived the 2026 audits.
     </p>
@@ -447,13 +447,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
         <p>Whether such a lock is possible is set by the noise of the surface's natural
         frequency, and only in the band between the loop bandwidth and the linewidth. The
         model gives a threshold: lock when the in-band jitter is below 0.39 of the damping
-        rate. It is a model result, not yet tested against plasma data.</p>
+        rate. By this criterion a lock looks possible on a present tokamak and not on a
+        reactor-size plasma. It is a model result, not yet tested against plasma data.</p>
       </article>
       <article class="card">
-        <h3 class="subhead">Reference plant</h3>
-        <p>A STEP-class D–T spherical tokamak with gyrotron current drive (S1), held in one
-        master parameter file. It is the benchmark the control layer is measured against.
-        The SASR mechanisms that would have changed its power balance were tested and
+        <h3 class="subhead">Reference plants</h3>
+        <p>A STEP-class D–T spherical tokamak with gyrotron current drive (S1) and a large
+        pulsed tokamak inside the ITER field and gyrotron range (A-L170), each held in a master
+        parameter file. They are the benchmarks the control layer is measured against.
+        The SASR mechanisms that would have changed their power balance were tested and
         closed.</p>
       </article>
     </div>
@@ -468,36 +470,76 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
         <p class="lede" style="margin-top: var(--spacing-24)">
           A 0D/1D point with a Grad–Shafranov/bootstrap equilibrium, sourced current-drive
           efficiency and sourced wall limits. All values are model results. Q<sub>eng</sub>
-          is 3.05–4.42 over an ECCD efficiency ζ of 0.25–0.40; the table uses ζ = 0.30.
+          is 2.16–2.77 over an ECCD efficiency ζ of 0.25–0.40; the table uses ζ = 0.30.
         </p>
         <div class="eqn">
-          <div class="eqn-body">Q<sub>eng</sub> = &eta;<sub>th</sub>(P<sub>fus</sub> + P<sub>HCD</sub>) / [P<sub>HCD</sub>/&eta;<sub>drv</sub> + f<sub>hk</sub>&eta;<sub>th</sub>(P<sub>fus</sub> + P<sub>HCD</sub>)] = 3.53</div>
+          <div class="eqn-body">Q<sub>eng</sub> = P<sub>gross</sub> / (P<sub>HCD</sub>/&eta;<sub>drv</sub> + P<sub>hk</sub>) = 2.40</div>
           <div class="eqn-num">(1)</div>
         </div>
         <p class="muted" style="max-width: var(--measure)">
-          Gross electric over recirculating power, with &eta;<sub>th</sub> 0.31,
-          &eta;<sub>drv</sub> 0.51 and housekeeping f<sub>hk</sub> 0.05. The required confinement is H98 = 1.19, against 1.4 demonstrated in a spherical
-          tokamak. The smallest margin of the point is on H98 (17.5 %); Q<sub>eng</sub> is a
-          close second (18 %). Python and GNU Octave reproduce the parameter file to 0.43 %.
+          Gross electric power over recirculating power. P<sub>gross</sub> is 890 MW, with a thermal efficiency
+          of 0.316 and a blanket multiplication of 1.20 on the neutron power. The drive power
+          P<sub>HCD</sub> is 85 MW at an efficiency &eta;<sub>drv</sub> of 0.40. The house load P<sub>hk</sub>
+          is 160 MW, from the load list of the 2024 European DEMO scaled to S1. An earlier version of this page gave 3.53:
+          it used a house load of 5 % of gross power, a drive efficiency of 0.51 and a normalised beta of 5.0. The required confinement is
+          H98 = 1.25, against 1.4 demonstrated in a spherical tokamak. The exhaust is not solved: at the
+          separatrix power per metre planned for STEP, S1 does not reach Q<sub>eng</sub> = 3 within H98 = 1.4.
+          Python and GNU Octave give the same values.
         </p>
       </div>
 
       <div class="card">
         <table class="params">
-          <caption>S1 · master parameter file v0.5 · 3 Nov 2026</caption>
+          <caption>S1 · master parameter file v0.8.4 · 28 Dec 2026</caption>
           <tbody>
             <tr><th scope="row">Major radius, aspect ratio, elongation</th><td class="val">3.5 m · 2.2 · 3.0</td></tr>
-            <tr><th scope="row">Toroidal field on axis</th><td class="val">3.11 T</td></tr>
-            <tr><th scope="row">Plasma current</th><td class="val">17.3 MA</td></tr>
-            <tr><th scope="row">Normalised beta (assumed)</th><td class="val">5.0</td></tr>
+            <tr><th scope="row">Toroidal field on axis</th><td class="val">4.54 T</td></tr>
+            <tr><th scope="row">Plasma current</th><td class="val">16.6 MA</td></tr>
+            <tr><th scope="row">Normalised beta (assumed)</th><td class="val">3.67</td></tr>
             <tr><th scope="row">Ion temperature (volume average)</th><td class="val">11.5 keV</td></tr>
-            <tr><th scope="row">Electron density (volume average)</th><td class="val">1.44&times;10<sup>20</sup> m<sup>&minus;3</sup></td></tr>
-            <tr><th scope="row">Greenwald fraction</th><td class="val">0.78</td></tr>
+            <tr><th scope="row">Electron density (volume average)</th><td class="val">1.49&times;10<sup>20</sup> m<sup>&minus;3</sup></td></tr>
+            <tr><th scope="row">Greenwald fraction (line average)</th><td class="val">0.83</td></tr>
             <tr><th scope="row">Fusion power</th><td class="val">2.35 GW</td></tr>
-            <tr><th scope="row">Bootstrap fraction</th><td class="val">0.78</td></tr>
-            <tr><th scope="row">Current-drive power</th><td class="val">90 MW</td></tr>
-            <tr><th scope="row">First-wall neutron load</th><td class="val">4.1 MW m<sup>&minus;2</sup></td></tr>
-            <tr><th scope="row">Engineering gain</th><td class="val">3.53</td></tr>
+            <tr><th scope="row">Bootstrap fraction</th><td class="val">0.84</td></tr>
+            <tr><th scope="row">Current-drive power</th><td class="val">85 MW</td></tr>
+            <tr><th scope="row">First-wall neutron load (at the assumed limit)</th><td class="val">4.1 MW m<sup>&minus;2</sup></td></tr>
+            <tr><th scope="row">Engineering gain</th><td class="val">2.40</td></tr>
+            <tr><th scope="row">Net electric power</th><td class="val">518 MW</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top: var(--spacing-80)">
+      <div>
+        <h2 class="section-title">Reference point A-L170</h2>
+        <p class="lede" style="margin-top: var(--spacing-24)">
+          A pulsed tokamak whose field suits 170 GHz gyrotrons, with a central solenoid of the ITER
+          class. It needs less confinement than S1 and gives less power for its size. All values are
+          model results.
+        </p>
+        <p class="muted" style="max-width: var(--measure)">
+          Q<sub>eng</sub> follows Eq. (1) with a heating and control power of 30 MW and a house load of 146 MW.
+          The flat-top lasts 2.4–3.9 h, and the net electric power averaged over the pulse cycle is
+          348–368 MW. Open point: the power crossing the separatrix is about twice the ITER design value
+          on the measure P<sub>sep</sub>B/R. A variant that radiates more power with xenon is under study.
+        </p>
+      </div>
+      <div class="card">
+        <table class="params">
+          <caption>A-L170 · master parameter file A v0.5 · 31 Dec 2026</caption>
+          <tbody>
+            <tr><th scope="row">Major radius, aspect ratio, separatrix elongation</th><td class="val">9.5 m · 3.1 · 1.8</td></tr>
+            <tr><th scope="row">Toroidal field on axis</th><td class="val">5.3 T</td></tr>
+            <tr><th scope="row">Plasma current</th><td class="val">23 MA</td></tr>
+            <tr><th scope="row">Normalised thermal beta (assumed)</th><td class="val">1.8</td></tr>
+            <tr><th scope="row">Ion temperature (volume average)</th><td class="val">12.3 keV</td></tr>
+            <tr><th scope="row">Electron density (volume average)</th><td class="val">0.65&times;10<sup>20</sup> m<sup>&minus;3</sup></td></tr>
+            <tr><th scope="row">Greenwald fraction (assumed)</th><td class="val">0.90</td></tr>
+            <tr><th scope="row">Required confinement H98</th><td class="val">0.91</td></tr>
+            <tr><th scope="row">Fusion power</th><td class="val">1.67 GW</td></tr>
+            <tr><th scope="row">First-wall neutron load</th><td class="val">0.82 MW m<sup>&minus;2</sup></td></tr>
+            <tr><th scope="row">Engineering gain (flat-top)</th><td class="val">2.81</td></tr>
+            <tr><th scope="row">Net electric power (flat-top)</th><td class="val">400 MW</td></tr>
           </tbody>
         </table>
       </div>
@@ -513,13 +555,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
       <div>
         <div class="result">
           <span class="label">Controller</span>
-          <p>Three NCO lock-in channels at 50 kHz. The generated VHDL matches the bit-true
-          MATLAB reference sample for sample (0 mismatches in 3 &times; 50 000 samples, RTL
-          simulation). On a Zynq-7010 (Vivado, placed and routed) it uses 15 DSP blocks and
-          60 % of the LUTs, and meets timing at 5 MHz, one clock per sample. In a closed loop
-          through an emulated 8–16-bit ADC/DAC with up to 50 &micro;s delay, the lock holds
-          within 0.1 % of the linewidth once the delay is calibrated; without calibration the
-          delay shifts the lock by tan(&omega;&tau;) half-linewidths.</p>
+          <p>Three NCO lock-in channels whose start frequency, loop gain and filters are registers, so
+          one design covers surfaces from present tokamaks to reactor scale. It can lock to a stable
+          surface, follow a rotating mode, or drive at a fixed frequency. The generated VHDL matches the
+          bit-true reference with 0 mismatches (RTL simulation). On a Zynq-7020 (Vivado, placed and
+          routed) it uses 27 DSP blocks and 30 % of the LUTs, and meets timing at 5 MHz, one clock per
+          sample. In a closed loop through emulated 12-bit converters with 10&nbsp;&micro;s latency it holds the
+          resonance within 0.2 % of the half-linewidth once the delay is calibrated.</p>
         </div>
         <div class="result">
           <span class="label">Feasibility</span>
@@ -528,7 +570,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
           natural-frequency jitter between the loop bandwidth and the linewidth A; the
           linewidth readout is biased by 1.48 s&sup2;. A sufficient condition for any
           correlation time is &rho;Q &lt; 0.57 (&rho;: relative jitter, Q: resonance quality).
-          At reactor Lundquist numbers Q reaches 10<sup>3</sup>–5&times;10<sup>4</sup> on S1.</p>
+          On the outer surfaces of S1, Q is about 300–59&nbsp;000. At a relative jitter of 1 %, the level read from
+          published J-TEXT traces, &rho;Q is 3–650 there, so a zero-slip lock is not expected at reactor scale.</p>
         </div>
         <div class="result">
           <span class="label">Closed: current drive by relaxation events</span>
@@ -539,8 +582,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
         <div class="result">
           <span class="label">Closed: proton–boron-11 as a reactor fuel</span>
           <p>With electron temperature from power balance and a sourced first-wall limit of
-          1 MW m<sup>&minus;2</sup>, no variant reaches Q<sub>eng</sub> = 1 even for unlimited
-          confinement: upper bounds 0.19 (spheromak) and 0.41–0.94 (FRC).</p>
+          1 MW m<sup>&minus;2</sup>, no variant with unpolarised fuel reaches Q<sub>eng</sub> = 1 even for unlimited
+          confinement: upper bounds 0.15 (spheromak) and 0.33–0.75 (FRC).</p>
         </div>
         <div class="result">
           <span class="label">Stability</span>
@@ -557,10 +600,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
             <line x1="70" y1="69"  x2="460" y2="69"/>
             <line x1="70" y1="136" x2="460" y2="136"/>
           </g>
-          <rect x="95"  y="257" width="60" height="13"  fill="var(--series-2)"/>
-          <rect x="185" y="243" width="60" height="27"  fill="var(--series-2)"/>
-          <rect x="275" y="207" width="60" height="63"  fill="var(--series-2)"/>
-          <rect x="365" y="34"  width="60" height="236" fill="var(--series-1)"/>
+          <rect x="95"  y="260" width="60" height="10"  fill="var(--series-2)"/>
+          <rect x="185" y="248" width="60" height="22"  fill="var(--series-2)"/>
+          <rect x="275" y="220" width="60" height="50"  fill="var(--series-2)"/>
+          <rect x="365" y="110" width="60" height="160" fill="var(--series-1)"/>
           <path d="M70,203 L460,203" class="plot-curve-ref"/>
           <line class="plot-axis" x1="70" y1="270" x2="460" y2="270"/>
           <line class="plot-axis" x1="70" y1="20"  x2="70"  y2="270"/>
@@ -568,19 +611,19 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
           <text class="plot-label" x="40" y="207">1</text>
           <text class="plot-label" x="40" y="140">2</text>
           <text class="plot-label" x="40" y="73">3</text>
-          <text class="plot-label" x="14" y="34">Q_eng</text>
-          <text class="plot-label" x="103" y="251">0.19</text>
-          <text class="plot-label" x="193" y="237">0.41</text>
-          <text class="plot-label" x="283" y="201">0.94</text>
-          <text class="plot-label" x="373" y="28">3.53</text>
-          <text class="plot-label" x="92"  y="288">p-11B sph.</text>
-          <text class="plot-label" x="182" y="288">p-11B FRC</text>
+          <text class="plot-label" x="14" y="34">Q<tspan dy="3" font-size="75%">eng</tspan></text>
+          <text class="plot-label" x="103" y="254">0.15</text>
+          <text class="plot-label" x="193" y="242">0.33</text>
+          <text class="plot-label" x="283" y="197">0.75</text>
+          <text class="plot-label" x="373" y="104">2.40</text>
+          <text class="plot-label" x="92"  y="288">p–¹¹B sph.</text>
+          <text class="plot-label" x="182" y="288">p–¹¹B FRC</text>
           <text class="plot-label" x="268" y="288">FRC optim.</text>
-          <text class="plot-label" x="372" y="288">D-T S1</text>
+          <text class="plot-label" x="372" y="288">D–T S1</text>
         </svg>
         <figcaption>
           <b>Fig. 1</b> — Engineering gain: upper bounds of the proton–boron-11 variants at
-          unlimited confinement and a 1 MW m<sup>&minus;2</sup> wall limit (grey), against the
+          unlimited confinement, unpolarised fuel and a 1 MW m<sup>&minus;2</sup> wall limit (grey), against the
           D–T reference point S1 (teal). Dashed: Q<sub>eng</sub> = 1. Values from the master
           parameter file; model results.
         </figcaption>
@@ -603,19 +646,21 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
     <ol class="refs" style="margin-top: var(--spacing-28)">
       <li><span class="label">Dec 2025 &ndash; Jan 2026</span><span class="ref-title">Stochastic-Adaptive Spheromak Reactor: conceptual design and first preprints on stochastic-adaptive control of reconnection events.</span></li>
       <li><span class="label">2026</span><span class="ref-title">A proton&ndash;boron-11 spheromak operating point is published (PPCF 68 045016) and later corrected (corrigendum; the over-pressure &beta; = 2.77 removed).</span></li>
-      <li><span class="label">Sep &ndash; Oct 2026</span><span class="ref-title">Closure-hierarchy audits and a master parameter file: no proton&ndash;boron-11 variant reaches Q<sub>eng</sub> = 1 at sourced wall limits; the relaxed-spheromak interchange limit is &beta; &asymp; 0.035.</span></li>
+      <li><span class="label">Sep &ndash; Oct 2026</span><span class="ref-title">Closure-hierarchy audits and a master parameter file: no unpolarised proton&ndash;boron-11 variant reaches Q<sub>eng</sub> = 1 at sourced wall limits; the relaxed-spheromak interchange limit is &beta; &asymp; 0.035.</span></li>
       <li><span class="label">Nov 2026</span><span class="ref-title">The reference plant moves to a merging-formed D&ndash;T spherical tokamak (S1); current drive by relaxation events is closed; the FPGA resonance tracker is verified through RTL and synthesis; the programme is renamed Stochastic-Adaptive Synchronisation of Rational surfaces.</span></li>
+      <li><span class="label">Dec 2026</span><span class="ref-title">The house load of both plants is taken from the 2024 European DEMO balance: the engineering gain of S1 falls from 3.03 to 2.40. A-L170 is added as the second reference plant. The band-independent version of the tracker passes RTL simulation and place-and-route.</span></li>
     </ol>
     <p style="font-size: var(--text-body-lg); line-height: 1.6; margin-top: var(--spacing-28)">
       What remains is narrower and checkable: a controller verified from the MATLAB model through RTL
-      simulation and synthesis, a criterion that says when it can lock, and a reference plant that does not depend
+      simulation and synthesis, a criterion that says when it can lock, and reference plants that do not depend
       on either. The next step is a lock on a real plasma signal with an experimental partner.
     </p>
 
     <div class="card-dark" style="margin-top: var(--spacing-40)">
       <h3 class="subhead" style="color: var(--color-parchment)">Scope and limitations</h3>
       <ul style="margin: var(--spacing-16) 0 0; padding-left: 1.2em; line-height: 1.7">
-        <li>S1 is a 0D/1D reference point with a fixed-boundary equilibrium; no 3D transport or stability simulation has been performed.</li>
+        <li>S1 and A-L170 are 0D/1D reference points with fixed-boundary equilibria. Ideal stability has been computed: S1 needs a close conducting shell, and A-L170 has an internal n = 1 mode near q = 1. Transport is not simulated, and no nonlinear or 3D simulation has been performed.</li>
+        <li>Power exhaust is an open problem for both plants, and tritium breeding has not been calculated.</li>
         <li>The feasibility threshold is calibrated on Ornstein–Uhlenbeck jitter; real rotation noise may differ.</li>
         <li>The controller is verified in simulation, RTL and synthesis; it has not yet acted on a plasma.</li>
         <li>Lock-in and phase-locked tracking are standard techniques; the contribution is their application to 3D-field coils and the criterion.</li>
@@ -641,16 +686,18 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
       </li>
       <li>
         <span class="ref-title">Island overlap in low-q spheromaks: linear tearing stability is not sufficient for good confinement</span>
-        <span class="ref-meta">Journal of Plasma Physics &middot; accepted 2026 &middot; <span class="badge">PLA-2026-0192</span></span>
+        <span class="ref-meta">Journal of Plasma Physics &middot; 2026 &middot; open access &middot;
+          <a class="doi" href="https://doi.org/10.1017/S0022377826102657">10.1017/S0022377826102657</a></span>
       </li>
       <li>
         <span class="ref-title">Forced Entrainment of Rational-Surface Mode Phases in a Spheromak: an XY-Hamiltonian Formulation of Adaptive Phase-Locked Control</span>
-        <span class="ref-meta">Nonlinear Science &middot; accepted 2026 &middot; <span class="badge">NLS_100245</span></span>
+        <span class="ref-meta">Nonlinear Science 9 (2026) 100245 &middot;
+          <a class="doi" href="https://doi.org/10.1016/j.nls.2026.100245">10.1016/j.nls.2026.100245</a></span>
       </li>
     </ul>
 
     <span class="label" style="display:block; margin-top: var(--spacing-40)">Preprints</span>
-    <p class="note" style="margin-top: var(--spacing-12)">Preprints dated before November 2026 use operating points that are superseded by the master parameter file (reference point S1 above). Their numbers are not current.</p>
+    <p class="note" style="margin-top: var(--spacing-12)">Preprints dated before November 2026 use operating points that are superseded by the master parameter files (reference points above). Their numbers are not current.</p>
     <ul class="refs" style="margin-top: var(--spacing-12)">
       <li>
         <span class="ref-title">Engineering Architecture of the Stochastic Adaptive Spheromak Reactor (SASR): Operating Conditions for the D–T, D–<sup>3</sup>He, and p–<sup>11</sup>B Fuel Cycles</span>
@@ -759,7 +806,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--color-teal-accen
     </div>
     <hr class="rule" style="border-color: rgba(250,248,245,0.18)">
     <p class="muted" style="font-size: var(--text-body-sm)">
-      Independent research, conducted without institutional affiliation or external funding. Updated November 2026.
+      Independent research, conducted without institutional affiliation or external funding. Updated January 2027.
     </p>
   </div>
 </footer>
